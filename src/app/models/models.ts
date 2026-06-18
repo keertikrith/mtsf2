@@ -53,8 +53,30 @@ export interface RewardEntry {
     createdOn: string;
 }
 
+export interface RewardRedemptionEntry {
+    id: number;
+    pointsRedeemed: number;
+    amountCredited: number;
+    redeemedOn: string;
+}
+
 export interface RewardSummary {
     accountId: number;
-    totalPoints: number;
+    totalPoints: number;       // All-time earned
+    redeemedPoints: number;    // Total redeemed
+    availablePoints: number;   // totalPoints - redeemedPoints
     history: RewardEntry[];
+    redemptionHistory: RewardRedemptionEntry[];
+}
+
+export interface RewardRedemptionRequest {
+    points: number;
+}
+
+export interface RewardRedemptionResponse {
+    pointsRedeemed: number;
+    amountCredited: number;
+    availablePoints: number;
+    newBalance: number;
+    message: string;
 }

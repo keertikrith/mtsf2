@@ -49,7 +49,7 @@ export class DashboardComponent implements OnInit {
             // ── NEW: load reward points ──────────────────────────────────────
             this.rewardService.getRewardSummary(accountId).subscribe({
                 next: (summary) => {
-                    this.totalRewardPoints = summary.totalPoints;
+                    this.totalRewardPoints = summary.availablePoints;
                 },
                 error: () => {
                     // Non-critical — dashboard still works without points

@@ -1,50 +1,70 @@
-<div class="create-account-container">
-    <div class="create-account-card">
-        <h1 class="title">Create New Account</h1>
-        <p class="subtitle">Join our Money Transfer System</p>
+<div class="create-page">
+  <div class="create-wrapper animate-in">
 
-        <form (ngSubmit)="createAccount()" class="create-account-form">
-            <div class="form-group">
-                <label for="username">Username *</label>
-                <input type="text" id="username" [(ngModel)]="username" name="username"
-                    placeholder="Choose a unique username" required />
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password *</label>
-                <input type="password" id="password" [(ngModel)]="password" name="password"
-                    placeholder="Choose a strong password" required />
-            </div>
-
-            <div class="form-group">
-                <label for="holderName">Full Name *</label>
-                <input type="text" id="holderName" [(ngModel)]="holderName" name="holderName"
-                    placeholder="Enter your full name" required />
-            </div>
-
-            <div class="form-group">
-                <label for="initialBalance">Initial Balance</label>
-                <input type="number" id="initialBalance" [(ngModel)]="initialBalance" name="initialBalance"
-                    placeholder="Enter initial balance" min="0" step="0.01" pattern="^\d*\.?\d{0,2}$"
-                    inputmode="decimal" />
-            </div>
-
-            <div class="error-message" *ngIf="errorMessage">
-                {{ errorMessage }}
-            </div>
-
-            <div class="success-message" *ngIf="successMessage">
-                {{ successMessage }}
-            </div>
-
-            <button type="submit" class="btn-primary" [disabled]="isLoading">
-                {{ isLoading ? 'Creating Account...' : 'Create Account' }}
-            </button>
-        </form>
-
-        <div class="login-section">
-            <p>Already have an account?</p>
-            <a routerLink="/login" class="btn-secondary">Login Here</a>
-        </div>
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L26 9V19L14 26L2 19V9L14 2Z" fill="url(#hexGrad2)" />
+          <path d="M9 14H19M14 9V19" stroke="#0d0d12" stroke-width="2.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="hexGrad2" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f59e0b"/>
+              <stop offset="1" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-name">TransferX</span>
     </div>
+
+    <div class="create-card">
+      <div class="create-card-header">
+        <h1 class="create-title">Create Account</h1>
+        <p class="create-subtitle">Join TransferX in seconds</p>
+      </div>
+
+      <form (ngSubmit)="createAccount()" class="create-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" [(ngModel)]="username" name="username"
+            placeholder="Choose a unique username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" [(ngModel)]="password" name="password"
+            placeholder="Choose a strong password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="holderName">Full Name</label>
+          <input type="text" id="holderName" [(ngModel)]="holderName" name="holderName"
+            placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="initialBalance">Initial Balance <span class="optional-tag">Optional</span></label>
+          <div class="input-currency-wrapper">
+            <span class="currency-symbol">₹</span>
+            <input type="number" id="initialBalance" [(ngModel)]="initialBalance" name="initialBalance"
+              placeholder="0.00" min="0" step="0.01" inputmode="decimal" class="currency-input" />
+          </div>
+        </div>
+
+        <div class="alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+        <div class="alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+
+        <button type="submit" class="btn-primary" [disabled]="isLoading" id="create-btn">
+          <span *ngIf="!isLoading">Create Account</span>
+          <span *ngIf="isLoading" class="btn-loading">
+            <span class="btn-spinner"></span>Creating...
+          </span>
+        </button>
+      </form>
+
+      <div class="divider"><span>Already have an account?</span></div>
+      <a routerLink="/login" class="btn-secondary" id="login-link">Sign In</a>
+    </div>
+  </div>
 </div>

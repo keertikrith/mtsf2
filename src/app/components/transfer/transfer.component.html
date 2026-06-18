@@ -1,39 +1,71 @@
-<div class="transfer-container">
-    <div class="transfer-card">
-        <div class="transfer-header">
-            <h1 class="title">Transfer Money</h1>
-            <a routerLink="/dashboard" class="btn-back">← Back to Dashboard</a>
+<div class="page-shell">
+  <div class="page-inner animate-in">
+
+    <!-- Header -->
+    <div class="page-header">
+      <a routerLink="/dashboard" class="back-btn" id="back-to-dashboard">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5l-7 5 7 5"/>
+        </svg>
+        Back
+      </a>
+      <div class="page-title-wrap">
+        <div class="page-title-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </div>
+        <h1 class="page-title">Transfer Money</h1>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="form-card">
+      <form (ngSubmit)="transfer()" class="transfer-form">
+
+        <div class="form-group">
+          <label for="fromAccount">From Account</label>
+          <input type="text" id="fromAccount" [value]="fromAccountId" disabled />
         </div>
 
-        <form (ngSubmit)="transfer()" class="transfer-form">
-            <div class="form-group">
-                <label for="fromAccount">From Account</label>
-                <input type="text" id="fromAccount" [value]="fromAccountId" disabled class="input-disabled" />
-            </div>
+        <div class="form-section-divider">
+          <svg class="divider-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </div>
 
-            <div class="form-group">
-                <label for="toAccount">To Account ID *</label>
-                <input type="text" id="toAccount" [(ngModel)]="toAccountIdInput" name="toAccount"
-                    placeholder="Enter recipient account ID (e.g. 1 or ACC-000001)" required />
-            </div>
+        <div class="form-group">
+          <label for="toAccount">Recipient Account ID</label>
+          <input type="text" id="toAccount" [(ngModel)]="toAccountIdInput" name="toAccount"
+            placeholder="e.g. 2 or ACC-000002" required />
+        </div>
 
-            <div class="form-group">
-                <label for="amount">Amount *</label>
-                <input type="number" id="amount" [(ngModel)]="amount" name="amount"
-                    placeholder="Enter amount to transfer" min="0.01" step="0.01" required />
-            </div>
+        <div class="form-group">
+          <label for="amount">Amount</label>
+          <div class="amount-input-wrapper">
+            <span class="amount-symbol">₹</span>
+            <input type="number" id="amount" [(ngModel)]="amount" name="amount" class="amount-input"
+              placeholder="0.00" min="0.01" step="0.01" required />
+          </div>
+          <p class="form-hint">Transfer ₹100+ to earn reward points</p>
+        </div>
 
-            <div class="error-message" *ngIf="errorMessage">
-                {{ errorMessage }}
-            </div>
+        <div class="alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+        <div class="alert-success" *ngIf="successMessage">{{ successMessage }}</div>
 
-            <div class="success-message" *ngIf="successMessage">
-                {{ successMessage }}
-            </div>
-
-            <button type="submit" class="btn-primary" [disabled]="isLoading">
-                {{ isLoading ? 'Processing Transfer...' : 'Transfer Money' }}
-            </button>
-        </form>
+        <button type="submit" class="btn-primary" [disabled]="isLoading" id="transfer-btn">
+          <span *ngIf="!isLoading">
+            <svg style="width:16px;height:16px;vertical-align:middle;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+            Transfer Money
+          </span>
+          <span *ngIf="isLoading" class="btn-loading">
+            <span class="btn-spinner"></span>Processing...
+          </span>
+        </button>
+      </form>
     </div>
+
+  </div>
 </div>

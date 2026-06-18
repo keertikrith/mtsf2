@@ -1,71 +1,191 @@
+<div class="page-shell">
+  <div class="page-inner animate-in" style="max-width:720px">
 
-
-<div class="rewards-container">
-    <div class="rewards-card">
-
-        <div class="rewards-header">
-            <h1 class="title">My Rewards</h1>
-            <a routerLink="/dashboard" class="btn-back">← Back to Dashboard</a>
+    <!-- Header -->
+    <div class="page-header">
+      <a routerLink="/dashboard" class="back-btn" id="back-to-dashboard">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5l-7 5 7 5"/>
+        </svg>
+        Back
+      </a>
+      <div class="page-title-wrap">
+        <div class="page-title-icon rewards-page-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
         </div>
-
-        <!-- Loading -->
-        <div class="loading" *ngIf="isLoading">
-            <div class="spinner"></div>
-            <p>Loading your rewards...</p>
-        </div>
-
-        <!-- Error -->
-        <div class="error-message" *ngIf="errorMessage">
-            {{ errorMessage }}
-        </div>
-
-        <!-- Content -->
-        <div *ngIf="!isLoading && !errorMessage && rewardSummary">
-
-            <!-- Total Points Banner -->
-            <div class="points-banner">
-                <div class="points-icon">🏆</div>
-                <div class="points-info">
-                    <div class="points-label">Total Reward Points</div>
-                    <div class="points-value">{{ rewardSummary.totalPoints }}</div>
-                    <div class="points-sub">1 point earned per ₹100 transferred</div>
-                </div>
-            </div>
-
-            <!-- History -->
-            <div class="history-section">
-                <h2 class="section-title">Reward History</h2>
-
-                <!-- Empty state -->
-                <div class="empty-state" *ngIf="rewardSummary.history.length === 0">
-                    <div class="empty-icon">🎯</div>
-                    <h3>No rewards yet</h3>
-                    <p>Transfer more than ₹100 to start earning points</p>
-                    <a routerLink="/transfer" class="btn-transfer">Make a Transfer</a>
-                </div>
-
-                <!-- Reward entries table -->
-                <div class="reward-table" *ngIf="rewardSummary.history.length > 0">
-                    <div class="table-header">
-                        <div class="col-date">Date</div>
-                        <div class="col-txn">Transaction ID</div>
-                        <div class="col-points">Points Earned</div>
-                    </div>
-
-                    <div class="reward-row" *ngFor="let entry of rewardSummary.history">
-                        <div class="col-date">{{ entry.createdOn | date:'medium' }}</div>
-                        <div class="col-txn">
-                            <span class="txn-id">{{ entry.transactionId | slice:0:16 }}…</span>
-                        </div>
-                        <div class="col-points">
-                            <span class="points-badge">+{{ entry.pointsEarned }} pts</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        <h1 class="page-title">My Rewards</h1>
+      </div>
     </div>
+
+    <!-- Loading -->
+    <div class="loading-wrap" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading your rewards...</p>
+    </div>
+
+    <div class="alert-error" *ngIf="errorMessage && !isLoading">{{ errorMessage }}</div>
+
+    <!-- Content -->
+    <div *ngIf="!isLoading && !errorMessage && rewardSummary">
+
+      <!-- ── Stats Banner ──────────────────────────────────────────────────── -->
+      <div class="stats-banner">
+        <div class="stat-block">
+          <span class="stat-val">{{ rewardSummary.totalPoints }}</span>
+          <span class="stat-lbl">Total Earned</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <span class="stat-val redeemed-val">{{ rewardSummary.redeemedPoints }}</span>
+          <span class="stat-lbl">Redeemed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block highlight-block">
+          <span class="stat-val available-val">{{ rewardSummary.availablePoints }}</span>
+          <span class="stat-lbl">Available</span>
+        </div>
+      </div>
+
+      <!-- ── Cashback Value Card ───────────────────────────────────────────── -->
+      <div class="cashback-card" *ngIf="rewardSummary.availablePoints >= 10">
+        <div class="cashback-card-left">
+          <div class="cashback-rupee-badge">₹</div>
+          <div class="cashback-info">
+            <div class="cashback-amount">₹{{ rewardSummary.availablePoints }}.00</div>
+            <div class="cashback-sub">= {{ rewardSummary.availablePoints }} pts · 1 pt = ₹1</div>
+          </div>
+        </div>
+        <div class="cashback-label-pill">Cashback Available</div>
+      </div>
+
+      <!-- ── Slider Redeem Section ─────────────────────────────────────────── -->
+      <div class="redeem-section" *ngIf="rewardSummary.availablePoints >= 10">
+
+        <!-- Success state -->
+        <div class="redeem-success" *ngIf="redeemSuccess">
+          <div class="redeem-success-icon">✓</div>
+          <div class="redeem-success-text">
+            <strong>₹{{ lastRedeemedAmount }} credited!</strong>
+            <span>{{ lastRedeemedPoints }} pts redeemed · Balance updated</span>
+          </div>
+        </div>
+
+        <!-- Slider state -->
+        <div class="redeem-slider-card" *ngIf="!redeemSuccess">
+          <div class="slider-header">
+            <span class="slider-title">Redeem Rewards</span>
+            <span class="slider-value-pill">{{ rewardSummary.availablePoints }} pts → ₹{{ rewardSummary.availablePoints }}</span>
+          </div>
+
+          <!-- Pending confirmation state -->
+          <div class="redeem-confirm" *ngIf="redeemPending">
+            <div class="confirm-text">
+              <span class="confirm-amount">Credit ₹{{ rewardSummary.availablePoints }}.00 to your account?</span>
+            </div>
+            <div class="confirm-actions">
+              <button class="btn-confirm" (click)="confirmRedeem()" [disabled]="isRedeeming" id="confirm-redeem-btn">
+                <span *ngIf="!isRedeeming">✓ Confirm</span>
+                <span *ngIf="isRedeeming" class="btn-loading">
+                  <span class="btn-spinner btn-spinner-sm"></span>
+                </span>
+              </button>
+              <button class="btn-cancel" (click)="cancelRedeem()" id="cancel-redeem-btn">✕ Cancel</button>
+            </div>
+          </div>
+
+          <!-- Swipe slider -->
+          <div class="swipe-track" *ngIf="!redeemPending"
+            #sliderTrack
+            (touchstart)="onTouchStart($event)"
+            (touchmove)="onTouchMove($event)"
+            (touchend)="onTouchEnd()"
+            (mousedown)="onMouseDown($event)">
+
+            <div class="swipe-fill" [style.width.px]="sliderFill"></div>
+
+            <div class="swipe-thumb"
+              [style.left.px]="sliderPosition"
+              [class.thumb-dragging]="isDragging">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </div>
+
+            <span class="swipe-label" [style.opacity]="1 - (sliderPosition / maxSlide)">
+              Slide to redeem →
+            </span>
+          </div>
+        </div>
+
+        <div class="redeem-error alert-error" *ngIf="redeemError">{{ redeemError }}</div>
+      </div>
+
+      <!-- Insufficient points message -->
+      <div class="insufficient-card" *ngIf="rewardSummary.availablePoints < 10 && rewardSummary.availablePoints > 0">
+        <span class="insufficient-icon">⚡</span>
+        <div>
+          <strong>{{ 10 - rewardSummary.availablePoints }} more points needed</strong>
+          <p>Minimum 10 points required to redeem. Keep transferring!</p>
+        </div>
+      </div>
+
+      <!-- ── Earn History ───────────────────────────────────────────────────── -->
+      <div class="history-section">
+        <h2 class="section-title">Earn History</h2>
+
+        <div class="empty-mini" *ngIf="rewardSummary.history.length === 0">
+          <span>🎯</span>
+          <span>No rewards yet. Transfer ₹100+ to start earning.</span>
+          <a routerLink="/transfer" class="btn-secondary" style="margin-top:12px;padding:9px 20px;">Make a Transfer</a>
+        </div>
+
+        <div class="ledger-table" *ngIf="rewardSummary.history.length > 0">
+          <div class="lt-header">
+            <div class="lt-col">Date</div>
+            <div class="lt-col">Transaction</div>
+            <div class="lt-col lt-col-right">Points</div>
+          </div>
+          <div class="lt-row" *ngFor="let e of rewardSummary.history">
+            <div class="lt-col">
+              <span class="date-main">{{ e.createdOn | date:'d MMM y' }}</span>
+              <span class="date-time">{{ e.createdOn | date:'h:mm a' }}</span>
+            </div>
+            <div class="lt-col">
+              <span class="txn-id">{{ e.transactionId | slice:0:14 }}…</span>
+            </div>
+            <div class="lt-col lt-col-right">
+              <span class="earn-badge">+{{ e.pointsEarned }} pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Redemption History ─────────────────────────────────────────────── -->
+      <div class="history-section" *ngIf="rewardSummary.redemptionHistory && rewardSummary.redemptionHistory.length > 0">
+        <h2 class="section-title">Redemption History</h2>
+        <div class="ledger-table redeem-table">
+          <div class="lt-header">
+            <div class="lt-col">Date</div>
+            <div class="lt-col lt-col-right">Points Redeemed</div>
+            <div class="lt-col lt-col-right">Amount Credited</div>
+          </div>
+          <div class="lt-row" *ngFor="let r of rewardSummary.redemptionHistory">
+            <div class="lt-col">
+              <span class="date-main">{{ r.redeemedOn | date:'d MMM y' }}</span>
+              <span class="date-time">{{ r.redeemedOn | date:'h:mm a' }}</span>
+            </div>
+            <div class="lt-col lt-col-right">
+              <span class="redeem-badge">−{{ r.pointsRedeemed }} pts</span>
+            </div>
+            <div class="lt-col lt-col-right">
+              <span class="redeem-amount-badge">+₹{{ r.amountCredited | number:'1.2-2' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </div>
-
-

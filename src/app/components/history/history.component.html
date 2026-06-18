@@ -1,57 +1,84 @@
-<div class="history-container">
-    <div class="history-card">
-        <div class="history-header">
-            <h1 class="title">Transaction History</h1>
-            <a routerLink="/dashboard" class="btn-back">← Back to Dashboard</a>
+<div class="page-shell">
+  <div class="page-inner animate-in" style="max-width:860px">
+
+    <!-- Header -->
+    <div class="page-header">
+      <a routerLink="/dashboard" class="back-btn" id="back-to-dashboard">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5l-7 5 7 5"/>
+        </svg>
+        Back
+      </a>
+      <div class="page-title-wrap">
+        <div class="page-title-icon history-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
         </div>
-
-        <div class="loading" *ngIf="isLoading">
-            <div class="spinner"></div>
-            <p>Loading transactions...</p>
-        </div>
-
-        <div class="error-message" *ngIf="errorMessage">
-            {{ errorMessage }}
-        </div>
-
-        <div class="transactions" *ngIf="!isLoading && !errorMessage">
-            <div class="empty-state" *ngIf="transactions.length === 0">
-                <div class="empty-icon">📭</div>
-                <h3>No Transactions Yet</h3>
-                <p>Your transaction history will appear here</p>
-            </div>
-
-            <div class="transaction-table" *ngIf="transactions.length > 0">
-                <div class="table-header">
-                    <div class="col-date">Date</div>
-                    <div class="col-type">Type</div>
-                    <div class="col-account">Other Account</div>
-                    <div class="col-amount">Amount</div>
-                    <div class="col-status">Status</div>
-                </div>
-
-                <div class="transaction-row" *ngFor="let transaction of transactions">
-                    <div class="col-date">{{ transaction.createdOn | date:'medium' }}</div>
-                    <div class="col-type">
-                        <span class="badge" [class.badge-debit]="getTransactionType(transaction) === 'DEBIT'"
-                            [class.badge-credit]="getTransactionType(transaction) === 'CREDIT'">
-                            {{ getTransactionType(transaction) }}
-                        </span>
-                    </div>
-                    <div class="col-account">{{ getOtherAccountId(transaction) }}</div>
-                    <div class="col-amount" [class.debit-amount]="getTransactionType(transaction) === 'DEBIT'"
-                        [class.credit-amount]="getTransactionType(transaction) === 'CREDIT'">
-                        {{ getTransactionType(transaction) === 'DEBIT' ? '-' : '+' }}₹{{ transaction.amount |
-                        number:'1.2-2' }}
-                    </div>
-                    <div class="col-status">
-                        <span class="badge" [class.badge-success]="transaction.status === 'SUCCESS'"
-                            [class.badge-failed]="transaction.status === 'FAILED'">
-                            {{ transaction.status }}
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <h1 class="page-title">Transaction History</h1>
+      </div>
     </div>
+
+    <!-- Loading -->
+    <div class="loading-wrap" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading transactions...</p>
+    </div>
+
+    <div class="alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <!-- Content -->
+    <div *ngIf="!isLoading && !errorMessage">
+
+      <!-- Empty state -->
+      <div class="empty-state" *ngIf="transactions.length === 0">
+        <div class="empty-icon">📭</div>
+        <h3>No Transactions Yet</h3>
+        <p>Your transaction history will appear here</p>
+        <a routerLink="/transfer" class="btn-primary" style="display:inline-flex;width:auto;padding:12px 28px">
+          Make a Transfer
+        </a>
+      </div>
+
+      <!-- Table -->
+      <div class="history-table-card" *ngIf="transactions.length > 0">
+        <div class="ht-header">
+          <div class="ht-col col-date">Date</div>
+          <div class="ht-col col-type">Type</div>
+          <div class="ht-col col-account">Account</div>
+          <div class="ht-col col-amount">Amount</div>
+          <div class="ht-col col-status">Status</div>
+        </div>
+
+        <div class="ht-row" *ngFor="let tx of transactions">
+          <div class="ht-col col-date">
+            <span class="date-main">{{ tx.createdOn | date:'d MMM y' }}</span>
+            <span class="date-time">{{ tx.createdOn | date:'h:mm a' }}</span>
+          </div>
+          <div class="ht-col col-type">
+            <span class="type-badge" [class.type-debit]="getTransactionType(tx) === 'DEBIT'"
+              [class.type-credit]="getTransactionType(tx) === 'CREDIT'">
+              {{ getTransactionType(tx) === 'DEBIT' ? '↑ Sent' : '↓ Received' }}
+            </span>
+          </div>
+          <div class="ht-col col-account">
+            <span class="account-id">{{ getOtherAccountId(tx) }}</span>
+          </div>
+          <div class="ht-col col-amount"
+            [class.amount-debit]="getTransactionType(tx) === 'DEBIT'"
+            [class.amount-credit]="getTransactionType(tx) === 'CREDIT'">
+            {{ getTransactionType(tx) === 'DEBIT' ? '−' : '+' }}₹{{ tx.amount | number:'1.2-2' }}
+          </div>
+          <div class="ht-col col-status">
+            <span class="status-badge"
+              [class.badge-success]="tx.status === 'SUCCESS'"
+              [class.badge-error]="tx.status === 'FAILED'">
+              {{ tx.status }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </div>

@@ -1,226 +1,529 @@
+/* ── Rewards page uses shared .page-shell + .page-header + .page-title styles ── */
 
-/* ── Layout ───────────────────────────────────────────────────────────────── */
-
-.rewards-container {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 40px 20px;
+/* ── Rewards page icon variant ──────────────────────────────────────────────── */
+.rewards-page-icon {
+  background: rgba(234,88,12,0.12) !important;
+  border: 1px solid rgba(234,88,12,0.25) !important;
+  color: var(--accent-orange) !important;
 }
 
-.rewards-card {
-    background: white;
-    border-radius: 20px;
-    padding: 40px;
-    width: 100%;
-    max-width: 760px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+/* ── Loading ────────────────────────────────────────────────────────────────── */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 0;
+  color: var(--text-muted);
+  gap: 16px;
 }
 
-/* ── Header ───────────────────────────────────────────────────────────────── */
-
-.rewards-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 32px;
+/* ── Stats Banner ───────────────────────────────────────────────────────────── */
+.stats-banner {
+  display: flex;
+  align-items: stretch;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
-.title {
-    font-size: 28px;
-    font-weight: 700;
-    color: #1a1a2e;
-    margin: 0;
+.stat-block {
+  flex: 1;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-.btn-back {
-    text-decoration: none;
-    color: #667eea;
-    font-weight: 600;
-    font-size: 14px;
-    transition: color 0.2s;
+.stat-val {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
-.btn-back:hover {
-    color: #764ba2;
+.redeemed-val { color: var(--text-muted); }
+
+.available-val { color: var(--accent-amber); }
+
+.highlight-block {
+  background: rgba(245,158,11,0.05);
 }
 
-/* ── Points Banner ────────────────────────────────────────────────────────── */
-
-.points-banner {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-radius: 16px;
-    padding: 32px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-bottom: 36px;
-    color: white;
+.stat-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.points-icon {
-    font-size: 52px;
-    flex-shrink: 0;
+.stat-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
 }
 
-.points-label {
-    font-size: 14px;
-    font-weight: 500;
-    opacity: 0.85;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
+/* ── Cashback card ──────────────────────────────────────────────────────────── */
+.cashback-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1c1508 0%, #201206 100%);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 30px rgba(245,158,11,0.06);
 }
 
-.points-value {
-    font-size: 52px;
-    font-weight: 800;
-    line-height: 1;
-    margin-bottom: 6px;
+.cashback-card-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.points-sub {
-    font-size: 13px;
-    opacity: 0.75;
+.cashback-rupee-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-orange) 100%);
+  color: #0d0d12;
+  font-size: 22px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(245,158,11,0.4);
+  flex-shrink: 0;
 }
 
-/* ── History Section ──────────────────────────────────────────────────────── */
+.cashback-amount {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--accent-amber);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.cashback-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.cashback-label-pill {
+  background: var(--accent-amber-dim);
+  border: 1px solid var(--border-amber);
+  color: var(--accent-amber);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* ── Redeem section ─────────────────────────────────────────────────────────── */
+.redeem-section {
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Slider card */
+.redeem-slider-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.slider-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.slider-value-pill {
+  background: var(--accent-amber-dim);
+  border: 1px solid var(--border-amber);
+  color: var(--accent-amber);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ── Swipe track ────────────────────────────────────────────────────────────── */
+.swipe-track {
+  position: relative;
+  height: 60px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: 30px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.swipe-track:active { cursor: grabbing; }
+
+.swipe-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(245,158,11,0.25) 0%, rgba(245,158,11,0.1) 100%);
+  border-radius: 30px;
+  transition: none;
+  pointer-events: none;
+}
+
+.swipe-thumb {
+  position: absolute;
+  top: 4px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-orange) 100%);
+  box-shadow: 0 4px 16px rgba(245,158,11,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d0d12;
+  transition: box-shadow 0.15s;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.swipe-thumb svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.5;
+}
+
+.thumb-dragging {
+  box-shadow: 0 6px 24px rgba(245,158,11,0.6);
+}
+
+.swipe-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  transition: opacity 0.1s;
+}
+
+/* ── Confirm state ──────────────────────────────────────────────────────────── */
+.redeem-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  animation: fadeInUp 0.3s both;
+}
+
+.confirm-text {
+  text-align: center;
+}
+
+.confirm-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-confirm {
+  flex: 1;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-orange) 100%);
+  color: #0d0d12;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+}
+
+.btn-confirm:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(245,158,11,0.45);
+}
+
+.btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-cancel {
+  width: 120px;
+  height: 48px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-cancel:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* ── Success state ──────────────────────────────────────────────────────────── */
+.redeem-success {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--success-bg);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  animation: fadeInUp 0.3s both;
+}
+
+.redeem-success-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--success);
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.redeem-success-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.redeem-success-text strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--success);
+}
+
+.redeem-success-text span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Loading spinner inside button ──────────────────────────────────────────── */
+.btn-spinner-sm {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(13,13,18,0.3);
+  border-top-color: #0d0d12;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+.redeem-error {
+  margin-top: 4px;
+}
+
+/* ── Insufficient card ──────────────────────────────────────────────────────── */
+.insufficient-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--info-bg);
+  border: 1px solid rgba(96,165,250,0.2);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 28px;
+}
+
+.insufficient-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.insufficient-card strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--info);
+  margin-bottom: 4px;
+}
+
+.insufficient-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── History sections ───────────────────────────────────────────────────────── */
+.history-section {
+  margin-bottom: 28px;
+}
 
 .section-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1a1a2e;
-    margin: 0 0 20px 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
-/* ── Table ────────────────────────────────────────────────────────────────── */
-
-.table-header,
-.reward-row {
-    display: grid;
-    grid-template-columns: 1.6fr 2fr 1fr;
-    gap: 16px;
-    padding: 12px 16px;
-    align-items: center;
+.empty-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
 }
 
-.table-header {
-    background: #f8f9ff;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #6b7280;
-    margin-bottom: 4px;
+/* ── Ledger table ───────────────────────────────────────────────────────────── */
+.ledger-table {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
-.reward-row {
-    border-bottom: 1px solid #f3f4f6;
-    font-size: 14px;
-    color: #374151;
-    transition: background 0.15s;
+.lt-header {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr;
+  padding: 12px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
 }
 
-.reward-row:last-child {
-    border-bottom: none;
+.lt-header .lt-col {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
 }
 
-.reward-row:hover {
-    background: #fafbff;
-    border-radius: 8px;
+.lt-row {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr;
+  padding: 14px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
 }
 
+.lt-row:last-child { border-bottom: none; }
+
+.lt-row:hover { background: var(--bg-card-2); }
+
+.lt-col {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.lt-col-right { text-align: right; }
+
+/* Date */
+.lt-col .date-main {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.lt-col .date-time {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Transaction ID */
 .txn-id {
-    font-family: 'Courier New', monospace;
-    font-size: 12px;
-    color: #6b7280;
-    background: #f3f4f6;
-    padding: 3px 8px;
-    border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 3px 8px;
+  border-radius: 4px;
 }
 
-.points-badge {
-    display: inline-flex;
-    align-items: center;
-    background: #ecfdf5;
-    color: #059669;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 4px 12px;
-    border-radius: 20px;
+/* Earn badge */
+.earn-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
-/* ── Empty State ──────────────────────────────────────────────────────────── */
-
-.empty-state {
-    text-align: center;
-    padding: 48px 20px;
-    color: #6b7280;
+/* Redeem badge */
+.redeem-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--accent-amber-dim);
+  color: var(--accent-amber);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
-.empty-icon {
-    font-size: 48px;
-    margin-bottom: 16px;
+.redeem-amount-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
-.empty-state h3 {
-    font-size: 20px;
-    font-weight: 700;
-    color: #374151;
-    margin: 0 0 8px;
-}
-
-.empty-state p {
-    font-size: 14px;
-    margin: 0 0 24px;
-}
-
-.btn-transfer {
-    display: inline-block;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    text-decoration: none;
-    padding: 12px 28px;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 14px;
-    transition: opacity 0.2s;
-}
-
-.btn-transfer:hover {
-    opacity: 0.9;
-}
-
-/* ── Loading ──────────────────────────────────────────────────────────────── */
-
-.loading {
-    text-align: center;
-    padding: 40px;
-    color: #6b7280;
-}
-
-.spinner {
-    width: 36px;
-    height: 36px;
-    border: 3px solid #e5e7eb;
-    border-top-color: #667eea;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 16px;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.error-message {
-    text-align: center;
-    padding: 20px;
-    color: #dc2626;
-    background: #fef2f2;
-    border-radius: 10px;
-    font-size: 14px;
+/* Redemption history table — 3 columns */
+.ledger-table.redeem-table .lt-header,
+.ledger-table.redeem-table .lt-row {
+  grid-template-columns: 1.5fr 1fr 1.2fr;
 }

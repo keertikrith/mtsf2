@@ -1,61 +1,121 @@
-<div class="dashboard-container">
-    <div class="dashboard-header">
-        <h1 class="app-title">Money Transfer System</h1>
-        <button class="btn-logout" (click)="logout()">Logout</button>
+<div class="dashboard-page">
+
+  <!-- ── Top Nav ──────────────────────────────────────────────────────────── -->
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <div class="brand-icon-sm">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L26 9V19L14 26L2 19V9L14 2Z" fill="url(#hexNav)" />
+          <path d="M9 14H19M14 9V19" stroke="#0d0d12" stroke-width="2.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="hexNav" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f59e0b"/><stop offset="1" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-text">TransferX</span>
+    </div>
+    <div class="topnav-right">
+      <span class="nav-user" *ngIf="account">{{ account.holderName }}</span>
+      <button class="btn-logout" (click)="logout()" id="logout-btn">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- ── Loading ──────────────────────────────────────────────────────────── -->
+  <div class="page-loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading your account...</p>
+  </div>
+
+  <!-- ── Content ──────────────────────────────────────────────────────────── -->
+  <div class="dashboard-content animate-in" *ngIf="!isLoading && account">
+
+    <!-- ── Welcome row ──────────────────────────────────────────────────────── -->
+    <div class="welcome-row">
+      <div>
+        <p class="welcome-label">Good day,</p>
+        <h1 class="welcome-name">{{ account.holderName }} 👋</h1>
+      </div>
+      <div class="account-chip">
+        <span class="account-chip-label">Account</span>
+        <span class="account-chip-value">{{ account.accountNumber }}</span>
+      </div>
     </div>
 
-    <div class="dashboard-content" *ngIf="!isLoading && account">
-        <div class="welcome-banner">
-            <h2>Welcome, {{ account.holderName }}!</h2>
-            <p class="account-info">Account ID: <span class="highlight">{{ account.accountNumber }}</span></p>
-            <p class="account-info">Username: <span class="highlight">{{ account.username }}</span></p>
+    <!-- ── Top cards ────────────────────────────────────────────────────────── -->
+    <div class="top-cards">
+
+      <!-- Balance card -->
+      <div class="balance-card">
+        <div class="balance-card-header">
+          <span class="stat-label">Available Balance</span>
+          <span class="status-pill" [class.active]="account.status === 'ACTIVE'">
+            {{ account.status }}
+          </span>
         </div>
+        <div class="balance-amount">₹{{ balance | number:'1.2-2' }}</div>
+        <div class="balance-glow"></div>
+      </div>
 
-        <div class="balance-card">
-            <div class="balance-label">Current Balance</div>
-            <div class="balance-amount">₹{{ balance | number:'1.2-2' }}</div>
-            <div class="balance-status" [class.active]="account.status === 'ACTIVE'">
-                Account Status: {{ account.status }}
-            </div>
+      <!-- Rewards card -->
+      <div class="rewards-summary-card">
+        <div class="rsc-header">
+          <span class="stat-label">Reward Points</span>
+          <span class="rsc-badge">1 pt = ₹1</span>
         </div>
-
-        <!-- ── NEW: Reward Points Card ──────────────────────────────────── -->
-        <div class="rewards-card">
-            <div class="rewards-icon">🏆</div>
-            <div class="rewards-info">
-                <div class="rewards-label">Reward Points</div>
-                <div class="rewards-points">{{ totalRewardPoints }}</div>
-                <div class="rewards-sub">Earn 1 pt per ₹100 transferred</div>
-            </div>
-            <a routerLink="/rewards" class="btn-view-rewards">View History →</a>
+        <div class="rsc-body">
+          <div class="rsc-points">{{ totalRewardPoints }}</div>
+          <div class="rsc-sub">available pts</div>
         </div>
-        <!-- ────────────────────────────────────────────────────────────── -->
-
-        <div class="action-cards">
-            <a routerLink="/transfer" class="action-card transfer-card">
-                <div class="action-icon">💸</div>
-                <h3>Transfer Money</h3>
-                <p>Send money to another account</p>
-            </a>
-
-            <a routerLink="/history" class="action-card history-card">
-                <div class="action-icon">📊</div>
-                <h3>Transaction History</h3>
-                <p>View all your transactions</p>
-            </a>
-
-            <!-- ── NEW: Rewards nav card ─────────────────────────────── -->
-            <a routerLink="/rewards" class="action-card rewards-nav-card">
-                <div class="action-icon">🎁</div>
-                <h3>My Rewards</h3>
-                <p>View your earned reward points</p>
-            </a>
-            <!-- ────────────────────────────────────────────────────── -->
+        <div class="rsc-footer">
+          <span class="rsc-hint">Earn 1 pt per ₹100 transferred</span>
+          <a routerLink="/rewards" class="rsc-link" id="view-rewards-link">Redeem →</a>
         </div>
+      </div>
     </div>
 
-    <div class="loading" *ngIf="isLoading">
-        <div class="spinner"></div>
-        <p>Loading your account...</p>
+    <!-- ── Action cards ──────────────────────────────────────────────────────── -->
+    <div class="action-grid">
+      <a routerLink="/transfer" class="action-card" id="transfer-action">
+        <div class="action-icon-wrap transfer-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </div>
+        <div class="action-info">
+          <h3>Transfer Money</h3>
+          <p>Send funds to any account</p>
+        </div>
+        <div class="action-arrow">→</div>
+      </a>
+
+      <a routerLink="/history" class="action-card" id="history-action">
+        <div class="action-icon-wrap history-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="action-info">
+          <h3>Transaction History</h3>
+          <p>View all your transfers</p>
+        </div>
+        <div class="action-arrow">→</div>
+      </a>
+
+      <a routerLink="/rewards" class="action-card" id="rewards-action">
+        <div class="action-icon-wrap rewards-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="action-info">
+          <h3>My Rewards</h3>
+          <p>Redeem your points for cash</p>
+        </div>
+        <div class="action-arrow">→</div>
+      </a>
     </div>
+
+  </div>
 </div>
